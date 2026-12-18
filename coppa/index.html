@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Coppa Fresco</title>
 <meta name="claude:search" content="Coppa Fresco is a top-down vintage racing browser game in 1950s racing style, on three closed circuits with bridges and hairpins. Players pick one of fifteen drink-team race cars, then steer by tapping or holding the left or right side of the screen to beat five rival cars on a wide, winding Italian road with right-angle bends, spectators, cocktail banners and a snowy mountain pass. Lemons on the road give turbo boosts and pizzas give a short nitro burst. A win shows a dated code to show the waiter.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- v11.9: Schriften liegen lokal (keine Verbindung zu Google) -->
+<style>
+@font-face{font-family:"Oleo Script";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/oleo-script-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Oleo Script";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/oleo-script-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+</style>
 <style>
 /* VOICE: playful, proud, a 1950s Italian race-day programme
    IDEA: the Coppa Fresco race poster and paddock pass
@@ -60,7 +66,45 @@ h1{font:700 46px/1 "Oleo Script",serif;margin:0;color:var(--gd);text-shadow:0 3p
   <p class="lead" id="lead"></p>
   <div class="grid" id="grid"></div>
   <p class="foot" id="foot"></p>
+  <p class="legal"><button type="button" id="impLink">Impressum · Datenschutz</button></p>
 </section>
+
+<!-- v11.9: Impressum & Datenschutz -->
+<style>
+.legal{text-align:center;margin:6px 0 14px}
+.legal button{background:none;color:var(--cr);opacity:.7;min-height:36px;padding:0 10px;font-size:14px;font-weight:500;text-decoration:underline}
+#legalM .card{text-align:left;max-height:86vh;overflow:auto;-webkit-overflow-scrolling:touch;user-select:text;-webkit-user-select:text}
+#legalM h2{font-size:28px;text-align:center}
+#legalM h3{font:700 19px/1.2 "Barlow Condensed",sans-serif;color:var(--bd);margin:14px 0 4px}
+#legalM p,#legalM li{font-size:15px;font-weight:500;line-height:1.4;margin:0 0 6px}
+#legalM ul{margin:0 0 6px;padding-left:18px}
+#legalM a{color:var(--bd)}
+#legalM .row{margin-top:14px}
+</style>
+<div class="modal" id="legalM" role="dialog" aria-modal="true" aria-labelledby="legalT"><div class="card">
+<h2 id="legalT">Impressum</h2>
+<p><b>Fresco GmbH</b><br>Bahnhofstraße 25<br>82467 Garmisch-Partenkirchen<br>Deutschland</p>
+<p>Vertreten durch den Geschäftsführer Berkan Duruman</p>
+<p>Registergericht: Amtsgericht München, HRB 288405<br>USt-IdNr.: DE328010173</p>
+<p>E-Mail: <a href="mailto:info@frescoitaliana.com">info@frescoitaliana.com</a></p>
+<h2>Datenschutz</h2>
+<h3>Verantwortlich</h3>
+<p>Fresco GmbH, Anschrift und Kontakt wie oben.</p>
+<h3>Keine Anmeldung, kein Tracking</h3>
+<p>Für das Spiel brauchst du kein Konto. Wir setzen keine Cookies, keine Analyse- und keine Werbe-Tools ein und erheben keine Namen, E-Mail-Adressen oder Standortdaten.</p>
+<h3>Spielstand nur auf deinem Handy</h3>
+<p>Datum, Anzahl der Rennen, Siege, gewähltes Team und Gewinn-Code werden nur im Speicher deines Browsers abgelegt (Local Storage). Diese Daten werden nicht an uns übertragen. Das ist nötig, damit das Spiel funktioniert. Du kannst sie jederzeit löschen, indem du die Website-Daten im Browser löschst.</p>
+<h3>Hosting</h3>
+<p>Das Spiel wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übertragen werden.</p>
+<h3>Schriften</h3>
+<p>Alle Schriften liegen direkt bei uns. Es wird keine Verbindung zu Google aufgebaut.</p>
+<h3>Instagram</h3>
+<p>Der Instagram-Link öffnet Instagram erst, wenn du ihn antippst. Vorher werden keine Daten an Instagram übertragen.</p>
+<h3>Deine Rechte</h3>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>
+<p style="opacity:.7">Stand: Dezember 2026</p>
+<div class="row"><button class="btn" type="button" id="legalX">Schließen</button></div>
+</div></div>
 
 <style>
 .modal{position:fixed;inset:0;background:rgba(6,20,13,.74);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
@@ -423,6 +467,12 @@ renderHome();
 addEventListener("resize",()=>{if($("home").classList.contains("on"))drawMap()});
 window.cfDebug={setTrack,get BR(){return BRS[0]},get BRS(){return BRS},get S(){return S},update,initRace,setPick:i=>{pick=TEAMS[i]},steer:v=>{steer=v},LEMONS,PIZZAS,TURNS,PROPS,FIN,RH,curv,dif:v=>{CFG.difficulty=v},finx:v=>{FINX=v}};
 }
+</script>
+<script>
+/* v11.9: Impressum-Fenster */
+(function(){const m=document.getElementById("legalM"),o=document.getElementById("impLink"),x=document.getElementById("legalX");
+if(!m||!o)return;o.addEventListener("click",()=>m.classList.add("on"));x.addEventListener("click",()=>m.classList.remove("on"));
+m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("on")});})();
 </script>
 </body>
 </html>
