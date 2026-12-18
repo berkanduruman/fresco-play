@@ -120,6 +120,11 @@ h1{font:700 46px/1 "Oleo Script",serif;margin:0;color:var(--gd);text-shadow:0 3p
 .card .ghost{color:var(--bd);border-color:rgba(30,61,47,.35)}
 .code{font:700 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;background:#fff;border:3px dashed var(--bd);border-radius:12px;padding:14px 8px;margin:4px 0 8px;color:var(--bd)}
 .clock{font-size:18px;color:var(--gr);margin-bottom:10px}
+/* v11.10: Code entwerten */
+.code.tap{cursor:pointer}.code.used{text-decoration:line-through;opacity:.55;border-style:solid}
+.stamp{display:inline-block;margin:0 0 10px;padding:6px 14px;border:3px solid var(--rd);color:var(--rd);border-radius:8px;font:700 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;transform:rotate(-4deg)}
+.redeem{background:#fff;color:var(--rd);border:2px solid var(--rd);font-size:17px;font-weight:700;margin:0 0 12px;width:100%}
+.redeem.sure{background:var(--rd);color:#fff}
 .u18{font-size:15px!important;opacity:.8;margin:0 0 14px!important}
 .soc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}.soc .ig{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#833ab4,#e1306c 55%,#f77737);color:#fff;text-decoration:none;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.25)}.soc .ig b{font-size:19px}.soc .ig small{font-size:14px;opacity:.95}.soc .sh{border:0;border-radius:14px;padding:0 16px;background:#1e3d2f;color:#d6a535;font-weight:700;font-size:17px;min-height:48px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .keep{background:#fff3c4;color:#1e3d2f;border-radius:10px;padding:8px 10px;font-size:15px!important;margin:6px 0 8px!important}
@@ -183,11 +188,11 @@ const $=id=>document.getElementById(id);
 let lang="de",pick=null;
 const store={get(k,d){try{const v=localStorage.getItem("cf_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("cf_"+k,JSON.stringify(v))}catch(e){}}};
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
-Object.assign(T.de,{lockT:"Dein Team heute: ",chal:c=>"Rennen "+c.n+"/"+CFG.races+" · Siege "+c.w+"/"+CFG.wins,funMode:"🎮 Fun-Modus – heute kein Preis mehr, einfach weiterfahren!",prizeDone:"🏆 Preis heute gewonnen",showPrize:"Preis zeigen",
+Object.assign(T.de,{lockT:"Dein Team heute: ",chal:c=>"Rennen "+c.n+"/"+CFG.races+" · Siege "+c.w+"/"+CFG.wins,funMode:"🎮 Fun-Modus – heute kein Preis mehr, einfach weiterfahren!",prizeDone:"🏆 Preis heute gewonnen",showPrize:"Preis zeigen",redeemBtn:"Kellner: Code hier entwerten",redeemSure:"Wirklich entwerten? Nochmal tippen",redeemed:"ENTWERTET",redeemedAt:"eingelöst um",redeemedP:"Dieser Gewinn-Code wurde bereits eingelöst.",
   winTitle:"Coppa gewonnen!",prizeP:"3 Siege! Ein Drink deines Teams zum halben Preis. Zeig diesen Bildschirm deinem Kellner.",validTo:"gültig bis",expired:"Abgelaufen – der Preis gilt nur "+CFG.prizeMin+" Minuten.",
   raceWin:"Sieg!",prog:c=>"Siege "+c.w+"/"+CFG.wins+" · noch "+(CFG.races-c.n)+" Rennen für den Preis",chalOver:"Challenge vorbei – ab jetzt Fun-Modus. Morgen wieder um den Preis!",funP:"Fun-Rennen ohne Preis. 🍹 Um den halben Preis spielst du bei uns im Fresco!",
   follow:"📸 @"+CFG.insta,followTxt:"Folg uns – neue Überraschungen & Aktionen!",keep:"👉 Bildschirm offen lassen und dem Kellner zeigen. Geschlossen? Kein Problem: In der Garage auf „Preis zeigen“ tippen (30 Min. gültig).",share:"Teilen",copied:"Text kopiert – teile ihn in deiner Story!",shareTxt:n=>"🏁 Coppa Fresco – ich fahre für "+n+"! Spiel mit im Fresco Garmisch @"+CFG.insta,u18:"Unter 18? Dann ein alkoholfreier Cocktail zum halben Preis."});
-Object.assign(T.en,{lockT:"Your team today: ",chal:c=>"Races "+c.n+"/"+CFG.races+" · Wins "+c.w+"/"+CFG.wins,funMode:"🎮 Fun mode – no more prizes today, just keep racing!",prizeDone:"🏆 Prize won today",showPrize:"Show prize",
+Object.assign(T.en,{lockT:"Your team today: ",chal:c=>"Races "+c.n+"/"+CFG.races+" · Wins "+c.w+"/"+CFG.wins,funMode:"🎮 Fun mode – no more prizes today, just keep racing!",prizeDone:"🏆 Prize won today",showPrize:"Show prize",redeemBtn:"Waiter: redeem code here",redeemSure:"Really redeem? Tap again",redeemed:"REDEEMED",redeemedAt:"redeemed at",redeemedP:"This prize code has already been redeemed.",
   winTitle:"Coppa won!",prizeP:"3 wins! Your team’s drink at half price. Show this screen to your waiter.",validTo:"valid until",expired:"Expired – the prize is valid for "+CFG.prizeMin+" minutes only.",
   raceWin:"Win!",prog:c=>"Wins "+c.w+"/"+CFG.wins+" · "+(CFG.races-c.n)+" races left for the prize",chalOver:"Challenge over – fun mode from now on. Race for the prize again tomorrow!",funP:"Fun race, no prize. 🍹 Play for half price with us at Fresco!",
   follow:"📸 @"+CFG.insta,followTxt:"Follow us – new surprises & deals!",keep:"👉 Keep this screen open and show it to your waiter. Closed it? No problem: tap “Show prize” in the garage (valid 30 min).",share:"Share",copied:"Text copied – share it in your story!",shareTxt:n=>"🏁 Coppa Fresco – I race for "+n+"! Play at Fresco Garmisch @"+CFG.insta,u18:"Under 18? Then an alcohol-free cocktail at half price."});
@@ -438,9 +443,15 @@ function social(){return '<div class="soc"><a class="ig" target="_blank" rel="no
 function bindShare(txt){const b=$("eShare");if(!b)return;b.textContent="📤 "+T[lang].share;b.onclick=async()=>{try{await navigator.share({text:txt,url:location.href})}catch(e){try{await navigator.clipboard.writeText(txt+" "+location.href)}catch(x){}flashCard(T[lang].copied)}}}
 function flashCard(s){const p=$("endCard").querySelector(".fl");if(p)p.textContent=s}
 function showPrize(){const t=T[lang],c=ch(),k=c.k||pick[0],team=(TEAMS.find(x=>x[0]===k)||["",""])[1],el=$("endCard");
-  el.innerHTML='<img alt=""><h2></h2><p></p><div class="code"></div><div class="clock" id="clk"></div><p class="keep"></p><p class="u18"></p>'+social()+'<p class="u18 fl"></p><div class="row"><button class="btn" id="eHome"></button></div>';
+  el.innerHTML='<img alt=""><h2></h2><p></p><div class="code"></div><div id="rdm"></div><div class="clock" id="clk"></div><p class="keep"></p><p class="u18"></p>'+social()+'<p class="u18 fl"></p><div class="row"><button class="btn" id="eHome"></button></div>';
   el.querySelector("img").src="cars/"+k+".webp";el.querySelector("h2").textContent="🏆 "+t.winTitle+" · "+team;el.querySelector("p").textContent=t.prizeP;el.querySelector(".code").textContent=c.code;el.querySelector(".u18").textContent=t.u18;el.querySelector(".keep").textContent=t.keep;
-  const end=c.p+CFG.prizeMin*6e4,tick=()=>{const e=$("clk");if(!e)return;if(Date.now()>end){e.textContent=t.expired;el.querySelector(".code").style.textDecoration="line-through";return}
+  const end=c.p+CFG.prizeMin*6e4,cd=el.querySelector(".code"),rd=$("rdm");
+  if(c.used){cd.classList.add("used");el.querySelector("p").textContent=t.redeemedP;rd.innerHTML='<div class="stamp"></div>';rd.firstChild.textContent="✔ "+t.redeemed+" "+new Date(c.used).toLocaleTimeString(lang,{hour:"2-digit",minute:"2-digit"});$("clk").textContent="";el.querySelector(".keep").style.display="none"}
+  else if(Date.now()<=end){const b=document.createElement("button");b.type="button";b.className="redeem";b.textContent=t.redeemBtn;rd.appendChild(b);let arm=0,to=0;
+    const go=()=>{if(!arm){arm=1;b.classList.add("sure");b.textContent=t.redeemSure;clearTimeout(to);to=setTimeout(()=>{arm=0;b.classList.remove("sure");b.textContent=t.redeemBtn},4000);return}
+      const x=ch();x.used=Date.now();store.set("ch",x);showPrize()};
+    b.onclick=go;cd.classList.add("tap");cd.onclick=go}
+  const tick=()=>{const e=$("clk");if(!e||c.used)return;if(Date.now()>end){e.textContent=t.expired;el.querySelector(".code").style.textDecoration="line-through";return}
     e.textContent=new Date().toLocaleTimeString(lang)+" · "+t.validTo+" "+new Date(end).toLocaleTimeString(lang,{hour:"2-digit",minute:"2-digit"});setTimeout(tick,1000)};tick();
   bindShare(t.shareTxt(team));$("eHome").textContent=t.garage;$("eHome").onclick=home;$("end").classList.add("on")}
 function home(){$("end").classList.remove("on");$("race").classList.remove("on");$("home").classList.add("on");S=null;renderHome()}
